@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon" sizes="96x96" />
+    <title>Basic Text To Speech | Speechbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Kiri Section: Hero Image -->
+        <div class="hero-section">
+            <div class="hero-image">
+                <picture>
+                    <source srcset="resources/hero-image-text-to-speech@2x.jpg" media="(min-width: 768px)" />
+                    <img src="resources/hero-image-text-to-speech.jpg" alt="Text to Speech Illustration" />
+                </picture>
+            </div>
+        </div>
+
+        <!-- Kanan Section: Content Card -->
+        <div class="content-card">
+            <!-- Header dengan Logo dan Judul -->
+            <div class="card-header">
+                <h1 class="card-title">Speechbot</h1>
+                <div class="card-logo">
+                    <picture>
+                        <source srcset="resources/wave.png" media=" (min-width: 768px)" />
+                        <img src="resources/wave.png" alt="Speechbot Logo" />
+                    </picture>
+                </div>
+            </div>
+
+            <!-- Bagian Input Teks -->
+            <div class="text-input-section">
+                <textarea id="textInput" class="custom-textarea" rows="4" placeholder="Enter your text"></textarea>
+                <p class="helper-text">
+                    Enter your text above and hit "play." You can choose a different voice
+                    by selecting an option from the dropdown menu.
+                </p>
+            </div>
+
+            <!-- Bagian Settings -->
+            <div class="settings-section">
+                <h3 class="settings-title">Settings</h3>
+
+                <!-- Pemilihan Suara - Baris Gabungan -->
+                <div class="setting-row">
+                    <span class="setting-label">Voice</span>
+                    <div class="setting-controls">
+                        <button type="button" id="langSelectBtn" class="setting-option-btn">
+                            en-US
+                        </button>
+                        <span class="separator">│</span>
+                        <button type="button" id="voiceSelectBtn" class="setting-option-btn">
+                            Albert
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pemilihan Kecepatan - Baris Gabungan -->
+                <div class="setting-row">
+                    <span class="setting-label">Speed</span>
+                    <div class="setting-controls">
+                        <button type="button" class="speed-option-btn" data-speed="0.5">0.5x</button>
+                        <span class="separator">│</span>
+                        <button type="button" class="speed-option-btn" data-speed="0.75">0.75x</button>
+                        <span class="separator">│</span>
+                        <button type="button" class="speed-option-btn active" data-speed="1">1x</button>
+                        <span class="separator">│</span>
+                        <button type="button" class="speed-option-btn" data-speed="1.5">1.5x</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Text to Speech dengan Tombol Mikrofon di sampingnya -->
+            <div class="tts-container">
+                <button id="ttsButton" class="tts-button">
+                    Text to Speech
+                </button>
+                <button id="micButton" class="mic-button" title="Voice Input">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2Z"
+                            fill="#E3E8EF" />
+                        <path
+                            d="M19 11C19 14.87 15.87 18 12 18C8.13 18 5 14.87 5 11H3C3 15.39 6.34 19.03 10 19.72V22H14V19.72C17.66 19.03 21 15.39 21 11H19Z"
+                            fill="#E3E8EF" />
+                    </svg>
+                </button>
+            </div>
+            <div class="footer">
+                <p>THANKS A LOT! JEJEN</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Indikator Status Ucapan -->
+    <div id="speechStatus" class="speech-status"></div>
+
+    <!-- Dropdown tersembunyi untuk pemilihan suara -->
+    <select id="hiddenVoiceSelect" style="display: none;"></select>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
